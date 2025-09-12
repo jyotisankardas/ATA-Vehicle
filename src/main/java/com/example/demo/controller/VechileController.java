@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -36,6 +37,7 @@ public class VechileController {
 	 */
 	
 	@PostMapping("/create")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<Vechiledto> createvechile(@RequestBody Vechiledto vechiledto){
 		Vechiledto createvehile = vechileservice.createvehile(vechiledto);
 		
@@ -53,6 +55,7 @@ public class VechileController {
 	 */
 	
 	@DeleteMapping("/delete/{vid}")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<String> deletevechile(@PathVariable("vid")Long vechileid){
 		String deletevechile = vechileservice.deletevechile(vechileid);
 		return new ResponseEntity<String>(deletevechile,HttpStatus.OK);
@@ -64,6 +67,7 @@ public class VechileController {
 	 */
 	
 	@GetMapping("/getAll")
+	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
 	public ResponseEntity<List<Vechiledto>> getAllvechile(){
 		List<Vechiledto> allvechile = vechileservice.getAllvechile();
 		
@@ -75,6 +79,7 @@ public class VechileController {
 	 */
 	
 	@GetMapping("/getvechile/{bookingid}")
+	@PreAuthorize("hasAuthority('customer') or hasAuthority('Administrator')")
 	public ResponseEntity<Vechiledto> getvechile(@PathVariable("bookingid")Long bookingId){
 		Vechiledto vechildetails = vechileservice.getVechildetails(bookingId);
 		
@@ -87,6 +92,7 @@ public class VechileController {
 	 * @apiNote : Modify Vehicle
 	 */
 	@PutMapping("/update")
+	@PreAuthorize("hasAuthority('Administrator')")
 	public ResponseEntity<Vechiledto>updateVechile(@RequestParam("id") Long vechileid,@RequestBody Vechiledto vechiledto){
 	Vechiledto updateVechile = vechileservice.updateVechile(vechileid,vechiledto);
 		return new ResponseEntity<Vechiledto>(updateVechile,HttpStatus.OK);
